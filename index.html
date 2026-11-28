@@ -279,7 +279,7 @@
     <div class="board" id="board"></div>
   </section>
 
-  <!-- Daily result block (copy → paste after /result in the group) -->
+  <!-- Daily result — send straight to the bot, no text block shown -->
   <section class="block">
     <div class="sec-head">
       <span class="ic">🏆</span><h2>Result</h2>
@@ -287,10 +287,9 @@
     </div>
     <div class="board" style="padding:14px">
       <div class="result-locked" id="resultLocked" hidden>⏳ ည 11 နာရီမှ ရမယ်</div>
-      <textarea class="result-box" id="resultBox" rows="5" readonly aria-label="Result စာသား"></textarea>
+      <textarea class="result-box" id="resultBox" rows="5" readonly aria-label="Result စာသား" hidden></textarea>
       <button class="send-btn" id="btnSendResult" type="button">📤 Result ပို့မယ်</button>
-      <div class="send-hint" id="sendHint" hidden>Telegram ထဲမှာ ဖွင့်မှ ပို့လို့ ရမယ် — Copy သုံးပါ 📋</div>
-      <button class="copy-btn" id="btnCopyResult" type="button">📋 Copy</button>
+      <div class="send-hint" id="sendHint" hidden>Telegram ထဲမှာ ဖွင့်မှ ပို့လို့ ရမယ်</div>
     </div>
   </section>
 
@@ -960,14 +959,14 @@ var SprintGame = (function () {
       box.value = "";
       box.hidden = true;
       if (locked) locked.hidden = false;
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       if (sendBtn) sendBtn.disabled = true;
       $("resultDate").textContent = "⏳ ည 11 နာရီမှ ရမယ်";
       return;
     }
-    box.hidden = false;
+    box.hidden = true; // result text stays hidden — only the Send button is shown
     if (locked) locked.hidden = true;
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
     if (sendBtn) sendBtn.disabled = false;
     box.value = buildResultText(day);
     box.rows = Math.max(4, box.value.split("\n").length);
@@ -981,7 +980,7 @@ var SprintGame = (function () {
      Sends the exact M2PRESULT v1 block the panel shows, wrapped as JSON.
      Telegram closes the WebApp after sendData — that is expected.
      Outside Telegram there is no sendData, so tapping Send just shows a
-     short hint to use Copy instead; it never errors. */
+     short hint instead; it never errors. */
   $("btnSendResult").addEventListener("click", function () {
     var btn = $("btnSendResult");
     if (btn.disabled) return;
@@ -1002,7 +1001,8 @@ var SprintGame = (function () {
     }
   });
 
-  $("btnCopyResult").addEventListener("click", function () {
+  var copyBtnEl = $("btnCopyResult");
+  if (copyBtnEl) copyBtnEl.addEventListener("click", function () {
     var btn = $("btnCopyResult"), box = $("resultBox");
     if (btn.disabled) return;
     renderResult(); // rebuild so the copied text is always the latest result-able day
