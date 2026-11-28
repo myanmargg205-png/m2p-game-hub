@@ -432,7 +432,23 @@ var ScoreStore = (function () {
   }
 
   load();
-  return { data: data, recordSprint: recordSprint, dayKey: dayKey, bestPerPlayer: bestPerPlayer, latestResultDay: latestResultDay, latestCompletedDay: latestResultDay, clearDay: clearDay, snapshot: snapshot, restore: restore };
+  // Heal runs that were recorded while the Telegram identity was
+  // unavailable (pid 0 / generic name): stamp them with the real player.
+  function fixPlayer(player) {
+    if (!player || typeof player.id !== "number" || player.id === 0) return 0;
+    var changed = 0;
+    (data.runs || []).forEach(function (r) {
+      if (!r.pid || !r.pname || r.pname === "ကစားသမား") {
+        r.pid = player.id;
+        r.pname = player.name;
+        changed++;
+      }
+    });
+    if (changed) save();
+    return changed;
+  }
+
+  return { data: data, recordSprint: recordSprint, dayKey: dayKey, bestPerPlayer: bestPerPlayer, latestResultDay: latestResultDay, latestCompletedDay: latestResultDay, clearDay: clearDay, snapshot: snapshot, restore: restore, fixPlayer: fixPlayer };
 })();
 
 /* ==================== 2) BotIntegration (stubs) ==================== */
@@ -447,16 +463,38 @@ var BotIntegration = (function () {
 
   function isInsideTelegram() { return !!tg; }
   function getTelegramUser() {
-    // Available later for identifying the player to the bot.
-    return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+    // Primary: the SDK's parsed initDataUnsafe.user.
+    var u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+    if (u) return u;
+    // Fallback: parse the user JSON out of the raw initData string —
+    // some Telegram sessions leave initDataUnsafe empty while initData
+    // is present, which used to show the generic name instead.
+    try {
+      if (tg && tg.initData) {
+        var params = new URLSearchParams(tg.initData);
+        var raw = params.get("user");
+        if (raw) return JSON.parse(raw);
+      }
+    } catch (e) {}
+    return null;
   }
   // Player identity for score records / the daily result block.
-  // Inside Telegram: the WebApp initData user. Outside: id 0 + local name.
+  // Inside Telegram: the WebApp initData user. The identity is cached on
+  // this device once seen, so a later session that returns no user still
+  // shows the real name/id instead of the generic fallback.
+  // Outside Telegram with no cache: id 0 + generic name.
+  var PLAYER_KEY = "m2p_gamehub_player_v1";
   function getPlayer() {
     var u = getTelegramUser();
     if (u && typeof u.id === "number") {
-      return { id: u.id, name: u.first_name || u.username || "ကစားသမား" };
+      var p = { id: u.id, name: u.first_name || u.username || "ကစားသမား" };
+      try { window.localStorage.setItem(PLAYER_KEY, JSON.stringify(p)); } catch (e) {}
+      return p;
     }
+    try {
+      var cached = JSON.parse(window.localStorage.getItem(PLAYER_KEY) || "null");
+      if (cached && typeof cached.id === "number" && cached.id !== 0) return cached;
+    } catch (e) {}
     return { id: 0, name: "ကစားသမား" };
   }
 
@@ -957,6 +995,9 @@ var SprintGame = (function () {
         '<div class="pts">' + r.s + " <small>မှတ်</small></div></div>";
     }).join("");
   }
+  // Stamp any runs recorded without an identity with the real player,
+  // so the board/result show the Telegram name, not the generic one.
+  ScoreStore.fixPlayer(BotIntegration.getPlayer());
   renderBoard();
 
   /* ---- Daily result block: "M2PRESULT v1" text for the bot ----
