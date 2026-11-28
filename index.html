@@ -401,8 +401,38 @@ var ScoreStore = (function () {
     return best;
   }
 
+  // Reset after a Result is sent: remove every run recorded on dateStr
+  // (YYYY-MM-DD) and recompute the stats strip from the runs that remain,
+  // so Top Scores / best / plays start fresh for the next day. Runs from
+  // other days (e.g. today's, played after midnight) are kept.
+  function clearDay(dateStr) {
+    if (!Array.isArray(data.runs)) data.runs = [];
+    var before = data.runs.length;
+    data.runs = data.runs.filter(function (r) { return dayKey(r.t) !== dateStr; });
+    var removed = before - data.runs.length;
+    if (removed) {
+      data.sprintBest = 0;
+      data.sprintLast = null;
+      data.sprintPlays = data.runs.length;
+      data.runs.forEach(function (r) {
+        if (r.s > data.sprintBest) data.sprintBest = r.s;
+        data.sprintLast = r.s;
+      });
+      save();
+    }
+    return removed;
+  }
+  function snapshot() { return JSON.stringify(data); }
+  function restore(snap) {
+    try {
+      var parsed = JSON.parse(snap);
+      for (var k in data) if (Object.prototype.hasOwnProperty.call(parsed, k)) data[k] = parsed[k];
+      save();
+    } catch (e) {}
+  }
+
   load();
-  return { data: data, recordSprint: recordSprint, dayKey: dayKey, bestPerPlayer: bestPerPlayer, latestResultDay: latestResultDay, latestCompletedDay: latestResultDay };
+  return { data: data, recordSprint: recordSprint, dayKey: dayKey, bestPerPlayer: bestPerPlayer, latestResultDay: latestResultDay, latestCompletedDay: latestResultDay, clearDay: clearDay, snapshot: snapshot, restore: restore };
 })();
 
 /* ==================== 2) BotIntegration (stubs) ==================== */
@@ -977,7 +1007,8 @@ var SprintGame = (function () {
   setInterval(renderResult, 30000);
 
   /* ---- Send result straight to the bot (Telegram WebApp sendData) ----
-     Sends the exact M2PRESULT v1 block the panel shows, wrapped as JSON.
+     Sends the exact M2PRESULT v1 block the panel shows, wrapped as JSON,
+     then resets that day's scores so the board starts fresh.
      Telegram closes the WebApp after sendData — that is expected.
      Outside Telegram there is no sendData, so tapping Send just shows a
      short hint instead; it never errors. */
@@ -988,9 +1019,28 @@ var SprintGame = (function () {
     if (btn.disabled) return;
     var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tg && typeof tg.sendData === "function") {
+      var block = $("resultBox").value;
+      var day = ScoreStore.latestResultDay();
+      // Reset the sent day's scores BEFORE sendData: Telegram closes the
+      // WebApp right after sendData, so code after it may never run.
+      // The block text is already captured above, so clearing is safe.
+      // If sendData itself throws, restore the cleared scores.
+      var backup = ScoreStore.snapshot();
+      if (day) {
+        ScoreStore.clearDay(day);
+        renderBoard();
+        refreshStats();
+        renderResult();
+      }
       try {
-        tg.sendData(JSON.stringify({ type: "m2p_result", block: $("resultBox").value }));
-      } catch (e) { /* fall through to the hint below */ }
+        tg.sendData(JSON.stringify({ type: "m2p_result", block: block }));
+      } catch (e) {
+        ScoreStore.restore(backup);
+        renderBoard();
+        refreshStats();
+        renderResult();
+        /* fall through to the hint below */
+      }
       return;
     }
     var hint = $("sendHint");
