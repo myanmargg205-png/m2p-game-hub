@@ -1470,6 +1470,28 @@ if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
     return "Player-" + ME.slice(-4).toUpperCase();
   }
   var MY_NAME = myName();
+  /* The Telegram SDK sometimes hands over the user only after this
+     script has already run, and some sessions leave initData empty.
+     Re-check before anything is written under our name: the SDK again
+     first, then the runner tab's cached identity (same device). */
+  function refreshIdentity() {
+    var u = tgUser();
+    if (u && u.id) {
+      TG_USER = u; WALLET_MODE = true; ME = String(u.id);
+      MY_NAME = u.first_name || u.username || MY_NAME;
+      try { localStorage.setItem("m2p_gamehub_player_v1", JSON.stringify({ id: u.id, name: MY_NAME })); } catch (e) {}
+      return;
+    }
+    if (TG_USER) return;
+    try {
+      var c = JSON.parse(localStorage.getItem("m2p_gamehub_player_v1") || "null");
+      if (c && c.id) {
+        WALLET_MODE = true; ME = String(c.id);
+        if (c.name && MY_NAME.indexOf("Player-") === 0) MY_NAME = c.name;
+      }
+    } catch (e) {}
+  }
+  refreshIdentity();
 
   /* ---------------- tiny sounds (guarded) ---------------- */
   var AC = null;
@@ -1638,6 +1660,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
   }
   function createRoom() {
     if (!SKM_DB || busy) return;
+    refreshIdentity();
     busy = true;
     var code = newCode();
     var r = {
@@ -1654,6 +1677,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
   }
   function joinRoom() {
     if (!SKM_DB || busy) return;
+    refreshIdentity();
     var code = ($("skmJoinCode").value || "").trim().toUpperCase();
     if (code.length !== 4) { setStatus("Code ၄ လုံး ထည့်ပါ"); return; }
     busy = true;
