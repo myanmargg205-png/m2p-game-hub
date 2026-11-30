@@ -1429,7 +1429,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
   var L = SkmLogic;
   var $ = function (id) { return document.getElementById(id); };
   var RED = { "♥": true, "♦": true };
-  var START_BALANCE = 1000;
+  var START_BALANCE = 50000;
+  var START_GRANT = 50000; /* first-time Telegram wallet grant (Min, 2026-11-30) */
   var MAX_PLAYERS = 6;
 
   /* ---------------- identity ---------------- */
@@ -1625,7 +1626,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
     if (!WALLET_MODE) return Promise.resolve(START_BALANCE);
     return fbGet("/wallets/" + ME).then(function (w) {
       if (w && typeof w.balance === "number") return w.balance;
-      return fbPut("/wallets/" + ME, { name: MY_NAME, balance: 0 }).then(function () { return 0; });
+      return fbPut("/wallets/" + ME, { name: MY_NAME, balance: START_GRANT, grant: "start-50000" }).then(function () { return START_GRANT; });
     }).catch(function () { return 0; });
   }
 
