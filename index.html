@@ -215,6 +215,144 @@
     .prize .amt{font-size:14.5px}
     .prize .medal{font-size:21px}
   }
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;margin:0 0 14px}
+  .tab-btn{
+    flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:11px 10px;font-size:16px;font-weight:900;cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .tab-btn.active{
+    background:linear-gradient(145deg,var(--green),var(--green-deep));
+    color:#fff;border-color:transparent;
+  }
+
+  /* ---------- Shan Koe Mee (test tab) ---------- */
+  .skm-table{
+    position:relative;border-radius:22px;padding:16px 12px 18px;color:#fff;overflow:hidden;
+    background:radial-gradient(120% 95% at 50% 0%, #13a355 0%, #0b6e2f 55%, #06491f 100%);
+    border:6px solid #6b4423;
+    box-shadow:inset 0 0 0 3px rgba(255,215,130,.35), var(--stage-shadow);
+    min-height:440px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  }
+  .skm-zone{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .skm-avatar{
+    display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px 5px 9px;
+    font-size:19px;font-weight:800;
+  }
+  .skm-avatar span{font-size:14px}
+  .skm-cards{display:flex;gap:8px;justify-content:center;align-items:center;min-height:96px}
+  .skm-card{width:66px;height:94px;perspective:600px;animation:skmIn .45s both}
+  @keyframes skmIn{from{opacity:0;transform:translateY(var(--from,-46px)) scale(.65)}to{opacity:1;transform:none}}
+  .skm-card-inner{
+    position:relative;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform .55s ease;transform:rotateY(180deg);
+  }
+  .skm-card.revealed .skm-card-inner{transform:rotateY(0deg)}
+  .skm-face{
+    position:absolute;inset:0;border-radius:9px;overflow:hidden;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .skm-front{background:#fff;color:#16211a;box-shadow:0 4px 10px rgba(0,0,0,.35);padding:6px 7px}
+  .skm-front.red{color:#d21f3c}
+  .skm-front .r{font-size:19px;font-weight:900;line-height:1}
+  .skm-front .s{font-size:16px;line-height:1.05}
+  .skm-front .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px}
+  .skm-front .br{position:absolute;right:6px;bottom:5px;font-size:12px;font-weight:800;transform:rotate(180deg)}
+  .skm-back{
+    transform:rotateY(180deg);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.16) 0 6px, transparent 6px 12px),
+      #b22234;
+  }
+  .skm-hand-label{
+    min-height:24px;font-weight:900;font-size:15px;color:#ffd94d;
+    text-shadow:0 2px 8px rgba(0,0,0,.45);letter-spacing:.3px;
+  }
+  .skm-center{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .skm-deck{font-size:40px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .skm-pot{
+    background:rgba(0,0,0,.4);border:1px solid rgba(255,217,77,.65);color:#ffd94d;
+    border-radius:999px;padding:6px 16px;font-weight:900;font-size:16px;
+    font-variant-numeric:tabular-nums;transition:transform .7s ease, opacity .7s ease;
+  }
+  .skm-pot.to-player{transform:translateY(120px) scale(.7);opacity:0}
+  .skm-pot.to-dealer{transform:translateY(-120px) scale(.7);opacity:0}
+  .skm-status{font-size:15px;font-weight:700;text-align:center;min-height:22px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .skm-banner{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:40px;font-weight:900;text-align:center;padding:10px;pointer-events:none;
+    color:#ffd94d;text-shadow:0 4px 22px rgba(0,0,0,.65);animation:skmPop .45s both;z-index:5;
+  }
+  .skm-banner[hidden]{display:none}
+  .skm-banner.lose{color:#ff8f8f}
+  .skm-banner.draw{color:#fff}
+  @keyframes skmPop{from{transform:scale(.5);opacity:0}60%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
+  .skm-panel{padding:14px 6px 2px}
+  .skm-balance{font-size:16px;font-weight:800;text-align:center}
+  .skm-balance b{color:var(--gold-deep);font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){ .skm-balance b{color:var(--gold)} }
+  .skm-bets{display:flex;gap:8px;justify-content:center;margin:11px 0}
+  .skm-bet{
+    width:58px;height:58px;border-radius:50%;cursor:pointer;font-weight:900;font-size:16px;
+    border:3px dashed rgba(255,255,255,.75);color:#fff;background:#c62828;
+    box-shadow:0 6px 14px rgba(0,0,0,.25);
+  }
+  .skm-bet:nth-child(2){background:#1565c0}
+  .skm-bet:nth-child(3){background:#2e7d32}
+  .skm-bet.sel{outline:3px solid var(--gold);transform:scale(1.1)}
+  .skm-bet:disabled{opacity:.4;cursor:default;transform:none;outline:none}
+  .skm-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .skm-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:12px 22px;font-size:16px;font-weight:900;cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .skm-btn.primary{background:linear-gradient(145deg,#ffd94d,#f0ad16);color:#2a1c00;border-color:transparent}
+  .skm-btn.warn{background:linear-gradient(145deg,#ff9d5c,#f06a16);color:#2a1500;border-color:transparent}
+  .skm-btn:active{transform:scale(.96)}
+  .skm-note{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55}
+
+  /* ---------- Shan Koe Mee multiplayer additions ---------- */
+  .skm-seats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .skm-seat{
+    background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);border-radius:14px;
+    padding:7px 10px;min-width:96px;text-align:center;color:#fff;
+  }
+  .skm-seat.turn{border-color:#ffd94d;box-shadow:0 0 0 2px rgba(255,217,77,.5)}
+  .skm-seat-name{font-size:13px;font-weight:800;white-space:nowrap}
+  .skm-seat-name .bal{color:#ffd94d;font-variant-numeric:tabular-nums}
+  .skm-seat-cards{display:flex;gap:4px;justify-content:center;margin:5px 0 3px;min-height:40px}
+  .skm-mini{
+    width:29px;height:40px;border-radius:5px;font-size:11px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .skm-mini.back{
+    border:2px solid #fff;color:transparent;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 4px, transparent 4px 8px),
+      #b22234;
+  }
+  .skm-mini.front{background:#fff;color:#16211a;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+  .skm-mini.front.red{color:#d21f3c}
+  .skm-seat-state{font-size:12px;font-weight:700;min-height:16px;color:#ffe9a8}
+  .skm-server{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .skm-server.ok{color:var(--green-deep)}
+  .skm-server.bad{color:#c62828}
+  .skm-joinrow{display:flex;gap:8px;justify-content:center;margin-top:10px}
+  .skm-joinrow input{
+    width:110px;text-align:center;font-size:18px;font-weight:900;letter-spacing:3px;
+    border:1px solid var(--line);border-radius:999px;padding:10px 8px;text-transform:uppercase;
+    background:var(--surface);color:var(--ink);font-family:inherit;
+  }
+  .skm-roomcode{text-align:center;font-size:16px;font-weight:800;margin-bottom:10px}
+  .skm-roomcode b{color:var(--gold-deep);font-variant-numeric:tabular-nums}
+  .skm-roomcode #skmRoomCode{font-size:21px;letter-spacing:3px}
+  @media (prefers-color-scheme: dark){ .skm-roomcode b{color:var(--gold)} }
+  .skm-btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -232,6 +370,13 @@
     <span class="chip" title="Coin"><span class="ic">🪙</span><span id="coinBalance">—</span></span>
   </div>
 
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtnRunner" type="button">🦌 အပြေးဂိမ်း</button>
+    <button class="tab-btn" id="tabBtnSkm" type="button">🃏 ရှမ်းကိုးမီး</button>
+  </div>
+
+  <div id="tabRunner">
   <!-- Game stage -->
   <div class="stage" id="stage">
     <canvas id="game" width="960" height="440" aria-label="December Sprint — သမင် အပြေးဂိမ်း၊ နှိပ်ပြီး ခုန်ပါ"></canvas>
@@ -305,6 +450,62 @@
       <div class="prize"><div class="medal">🎁</div><div class="amt">5,000 <small>Coin</small></div></div>
     </div>
   </section>
+  </div><!-- /tabRunner -->
+
+  <!-- Shan Koe Mee (test) -->
+  <div id="tabSkm" hidden>
+    <section class="block" style="padding:0;overflow:hidden">
+      <div class="skm-table">
+        <div class="skm-zone">
+          <div class="skm-avatar">🎩 <span id="skmDealerName">ဒိုင်</span></div>
+          <div class="skm-cards" id="skmDealerCards"></div>
+          <div class="skm-hand-label" id="skmDealerLabel"></div>
+        </div>
+        <div class="skm-seats" id="skmSeats"></div>
+        <div class="skm-center">
+          <div class="skm-deck" aria-hidden="true">🂠</div>
+          <div class="skm-pot" id="skmPot" hidden>🪙 <span id="skmPotAmt">0</span></div>
+          <div class="skm-status" id="skmStatus">Bet ရွေးပြီး ဖဲဝေပါ</div>
+        </div>
+        <div class="skm-zone">
+          <div class="skm-cards" id="skmPlayerCards"></div>
+          <div class="skm-hand-label" id="skmPlayerLabel"></div>
+          <div class="skm-avatar">🙂 <span id="skmPlayerName">မင်း</span></div>
+        </div>
+        <div class="skm-banner" id="skmBanner" hidden></div>
+      </div>
+      <div class="skm-panel">
+        <div id="skmLobby">
+          <div class="skm-server" id="skmServerState">Server စစ်နေပါတယ်…</div>
+          <div class="skm-balance">Bet ရွေးပြီး အခန်း ဖွင့်ပါ — ဒါမှမဟုတ် Code နဲ့ Join ပါ</div>
+          <div class="skm-bets" id="skmBets">
+            <button type="button" class="skm-bet" data-bet="10">10</button>
+            <button type="button" class="skm-bet sel" data-bet="50">50</button>
+            <button type="button" class="skm-bet" data-bet="100">100</button>
+          </div>
+          <div class="skm-actions">
+            <button type="button" class="skm-btn primary" id="skmBtnCreate">🚪 အခန်းဖွင့်မယ်</button>
+          </div>
+          <div class="skm-joinrow">
+            <input id="skmJoinCode" type="text" placeholder="CODE" maxlength="4" autocomplete="off" />
+            <button type="button" class="skm-btn" id="skmBtnJoin">🙋 Join မယ်</button>
+          </div>
+        </div>
+        <div id="skmRoomBar" hidden>
+          <div class="skm-roomcode">အခန်း <b id="skmRoomCode">----</b> · Bet <b id="skmRoomBet">50</b> · 💰 <b id="skmBalance">1,000</b></div>
+          <div class="skm-actions">
+            <button type="button" class="skm-btn primary" id="skmBtnStart" hidden>🃏 ဂိမ်းစမယ်</button>
+            <button type="button" class="skm-btn" id="skmBtnDraw" hidden>🃏 ထပ်ဆွဲမယ်</button>
+            <button type="button" class="skm-btn" id="skmBtnStand" hidden>⏭️ ကျော်မယ်</button>
+            <button type="button" class="skm-btn primary" id="skmBtnNext" hidden>▶ နောက်တစ်ပွဲ</button>
+            <button type="button" class="skm-btn warn" id="skmBtnRefill" hidden>💰 Coin ဖြည့်မယ်</button>
+            <button type="button" class="skm-btn" id="skmBtnLeave">🚪 ထွက်မယ်</button>
+          </div>
+        </div>
+        <div class="skm-note">🧪 Multiplayer test — Coin အစစ် မဟုတ်ပါ (အခန်းထဲမှာပဲ)။ စည်းကမ်း: ကတ် ၂ ကတ် + ထပ်ဆွဲခွင့် · 10/J/Q/K = 0 · A = 1 · ဒိုင် 0/8/9 ဆို ချက်ချင်း ရှင်း · ဒိုင် အလှည့်ကျ။</div>
+      </div>
+    </section>
+  </div>
 
   <footer>🦌 · 🏃 · 🎄</footer>
 </div>
@@ -1115,6 +1316,721 @@ var SprintGame = (function () {
       done();
     }
   });
+})();
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   Shan Koe Mee — pure game logic (no DOM), shared by the UI below and
+   by headless tests. Rules mirror Min's bot version:
+   2 cards + one optional draw · A = 1 · 10/J/Q/K = 0 ·
+   score = total % 10 · dealer 2-card 0 / 8 / 9 ends the hand at once.
+   ===================================================================== */
+var SkmLogic = (function () {
+  var SUITS = ["♥", "♦", "♣", "♠"];
+  var RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+  function createDeck() {
+    var d = [];
+    for (var s = 0; s < SUITS.length; s++)
+      for (var r = 0; r < RANKS.length; r++)
+        d.push({ rank: RANKS[r], suit: SUITS[s] });
+    for (var i = d.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+
+  function cardValue(c) {
+    if (c.rank === "A") return 1;
+    if (c.rank === "10" || c.rank === "J" || c.rank === "Q" || c.rank === "K") return 0;
+    return parseInt(c.rank, 10);
+  }
+
+  function handScore(cards) {
+    var t = 0;
+    for (var i = 0; i < cards.length; i++) t += cardValue(cards[i]);
+    return t % 10;
+  }
+
+  function handLabel(cards) {
+    var v = handScore(cards);
+    if (v === 9) return "ရှမ်း 9";
+    if (v === 8) return "ရှမ်း 8";
+    if (v === 0) return "ဘူကောင်";
+    return v + " ပေါက်";
+  }
+
+  /* Dealer's 2-card hand is 0, 8 or 9 → the hand ends immediately.
+     Returns "win" | "lose" | "draw" for the player, or null when the
+     hand is not an instant showdown. Matches the bot's rules. */
+  function settleInstant(dealerScore, playerScore) {
+    if (dealerScore === 0) return playerScore === 0 ? "draw" : "win";
+    if (dealerScore === 9) return playerScore === 9 ? "draw" : "lose";
+    if (dealerScore === 8) {
+      if (playerScore === 9) return "win";
+      if (playerScore === 8) return "draw";
+      return "lose";
+    }
+    return null;
+  }
+
+  function settleNormal(dealerScore, playerScore) {
+    if (playerScore > dealerScore) return "win";
+    if (playerScore < dealerScore) return "lose";
+    return "draw";
+  }
+
+  /* Settle every player against the dealer for one hand.
+     hands: { uid: [cards] } including the dealer's own hand.
+     Returns { uid: "win"|"lose"|"draw" } for non-dealer players and
+     { uid: net } balance deltas for everyone (dealer included),
+     given the table bet — same transfers as the bot version. */
+  function settleAll(dealerUid, hands, bet) {
+    var dealerScore = handScore(hands[dealerUid]);
+    var results = {};
+    var deltas = {};
+    deltas[dealerUid] = 0;
+    for (var uid in hands) {
+      if (uid === dealerUid) continue;
+      var ps = handScore(hands[uid]);
+      var r = settleInstant(dealerScore, ps);
+      if (r === null) r = settleNormal(dealerScore, ps);
+      results[uid] = r;
+      if (r === "win") { deltas[uid] = bet; deltas[dealerUid] -= bet; }
+      else if (r === "lose") { deltas[uid] = -bet; deltas[dealerUid] += bet; }
+      else { deltas[uid] = 0; }
+    }
+    return { results: results, deltas: deltas, dealerScore: dealerScore };
+  }
+
+  return {
+    SUITS: SUITS, RANKS: RANKS, createDeck: createDeck,
+    cardValue: cardValue, handScore: handScore, handLabel: handLabel,
+    settleInstant: settleInstant, settleNormal: settleNormal,
+    settleAll: settleAll
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = SkmLogic;
+</script>
+
+<script>
+/* ================= Shan Koe Mee — multiplayer tab UI =================
+   Real tables via Firebase Realtime Database REST + streaming.
+   No Firebase SDK, no CDN — plain fetch / EventSource only.
+   Set SKM_DB to the Realtime Database URL to enable tables. */
+(function () {
+  "use strict";
+
+  var SKM_DB = "https://m2p-game-hub-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  var L = SkmLogic;
+  var $ = function (id) { return document.getElementById(id); };
+  var RED = { "♥": true, "♦": true };
+  var START_BALANCE = 1000;
+  var MAX_PLAYERS = 6;
+
+  /* ---------------- identity ---------------- */
+  function storedUid() {
+    var k = "skm_multi_uid_v1", v = null;
+    try { v = localStorage.getItem(k); } catch (e) {}
+    if (!v) {
+      v = "u" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+    return v;
+  }
+  function tgUser() {
+    try {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      var u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.id) return u;
+      if (tg && tg.initData) {
+        var parts = tg.initData.split("&");
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].indexOf("user=") === 0) {
+            var ju = JSON.parse(decodeURIComponent(parts[i].slice(5)));
+            if (ju && ju.id) return ju;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  var TG_USER = tgUser();
+  /* Inside Telegram the player key IS the Telegram id, so the room
+     balance and the /wallets/<id> balance are the same person's. */
+  var WALLET_MODE = !!TG_USER;
+  var ME = TG_USER ? String(TG_USER.id) : storedUid();
+  function myName() {
+    if (TG_USER && TG_USER.first_name) return TG_USER.first_name;
+    return "Player-" + ME.slice(-4).toUpperCase();
+  }
+  var MY_NAME = myName();
+
+  /* ---------------- tiny sounds (guarded) ---------------- */
+  var AC = null;
+  function beep(freq, dur, delay, type) {
+    try {
+      if (!AC) { var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; AC = new Ctx(); }
+      if (AC.state === "suspended") AC.resume();
+      var t = AC.currentTime + (delay || 0);
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t); o.stop(t + dur);
+    } catch (e) {}
+  }
+  function sndFlip() { beep(520, 0.07, 0, "triangle"); }
+  function sndWin() { beep(660, 0.12, 0); beep(880, 0.18, 0.1); }
+  function sndLose() { beep(220, 0.2, 0, "sawtooth"); }
+
+  /* ---------------- Firebase REST ---------------- */
+  function fbUrl(path) { return SKM_DB.replace(/\/+$/, "") + path + ".json"; }
+  function fb(method, path, body) {
+    return fetch(fbUrl(path), {
+      method: method,
+      headers: { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("fb " + r.status);
+      return r.json().catch(function () { return null; });
+    });
+  }
+  function fbGet(p) { return fb("GET", p); }
+  function fbPut(p, v) { return fb("PUT", p, v); }
+  function fbPatch(p, v) { return fb("PATCH", p, v); }
+  function fbDelete(p) { return fb("DELETE", p); }
+  function fbGetETag(path) {
+    return fetch(fbUrl(path), { headers: { "X-Firebase-ETag": "true" } }).then(function (r) {
+      if (!r.ok) throw new Error("fb " + r.status);
+      return r.json().catch(function () { return null; }).then(function (data) {
+        return { data: data, etag: r.headers.get("ETag") };
+      });
+    });
+  }
+  function fbPutMatch(path, body, etag) {
+    var h = { "Content-Type": "application/json" };
+    if (etag) h["if-match"] = etag;
+    return fetch(fbUrl(path), { method: "PUT", headers: h, body: JSON.stringify(body) }).then(function (r) {
+      if (r.status === 412) return "conflict";
+      if (!r.ok) throw new Error("fb " + r.status);
+      return "ok";
+    });
+  }
+  /* Apply a wallet delta atomically: ETag conditional write with retry,
+     and a per-hand tx id so a retried settlement never applies twice. */
+  function walletApplyDelta(uid, name, delta, txId, attempt) {
+    attempt = attempt || 0;
+    return fbGetETag("/wallets/" + uid).then(function (res) {
+      var w = (res.data && typeof res.data === "object") ? res.data : {};
+      var txs = (w.txs && typeof w.txs === "object") ? w.txs : {};
+      if (w.last_tx === txId || txs[txId] !== undefined) return null;  /* already applied */
+      if (!res.etag) return null;                    /* fail closed: no conditional write without an ETag */
+      var bal = typeof w.balance === "number" ? w.balance : 0;
+      var nb = Math.max(0, bal + delta);
+      txs[txId] = delta;
+      var keys = Object.keys(txs);
+      while (keys.length > 30) { delete txs[keys.shift()]; }
+      return fbPutMatch("/wallets/" + uid,
+        { name: name, balance: nb, last_tx: txId, last_delta: delta, txs: txs }, res.etag)
+        .then(function (st) {
+          if (st === "conflict" && attempt < 5) return walletApplyDelta(uid, name, delta, txId, attempt + 1);
+          return null;
+        });
+    }).catch(function () {
+      if (attempt < 2) return walletApplyDelta(uid, name, delta, txId, attempt + 1);
+      return null;
+    });
+  }
+
+  /* ---------------- state ---------------- */
+  var roomCode = null, room = null;
+  var es = null, pollTimer = null;
+  var selectedBet = 50;
+  var busy = false;
+  var renderedSig = "";
+  var wasShowdown = false;
+
+  function players() { return (room && room.players) || {}; }
+  function playerList() {
+    var ps = players();
+    return Object.keys(ps).sort(function (a, b) { return (ps[a].joinedAt || 0) - (ps[b].joinedAt || 0); });
+  }
+  function dealerInstant() {
+    if (!room || !room.hands || !room.hands[room.dealerUid]) return false;
+    var ds = L.handScore(room.hands[room.dealerUid]);
+    return ds === 0 || ds === 8 || ds === 9;
+  }
+  function currentTurn() {
+    if (!room || room.status !== "acting" || dealerInstant()) return null;
+    var order = room.order || [];
+    for (var i = 0; i < order.length; i++) {
+      var uid = order[i];
+      if (uid === room.dealerUid) continue;
+      if (room.hands && room.hands[uid] && !(room.acted && room.acted[uid])) return uid;
+    }
+    return null;
+  }
+  function allActed() {
+    if (!room || !room.hands) return false;
+    var uids = Object.keys(room.hands);
+    for (var i = 0; i < uids.length; i++) {
+      if (uids[i] === room.dealerUid) continue;
+      if (!(room.acted && room.acted[uids[i]])) return false;
+    }
+    return true;
+  }
+
+  /* ---------------- sync ---------------- */
+  function refresh() {
+    if (!roomCode) return;
+    fbGet("/rooms/" + roomCode).then(function (data) {
+      if (!data) { leaveLocal("အခန်း မရှိတော့ပါ — ပိတ်သွားပါပြီ"); return; }
+      room = data;
+      render();
+    }).catch(function () {});
+  }
+  function startSync(code) {
+    stopSync();
+    refresh();
+    if (window.EventSource) {
+      try {
+        es = new EventSource(fbUrl("/rooms/" + code));
+        var onEv = function () { refresh(); };
+        es.addEventListener("put", onEv);
+        es.addEventListener("patch", onEv);
+        es.onerror = function () { startPolling(); };
+        return;
+      } catch (e) {}
+    }
+    startPolling();
+  }
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(refresh, 2000);
+  }
+  function stopSync() {
+    if (es) { try { es.close(); } catch (e) {} es = null; }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+
+  /* My shared wallet balance (Telegram mode). In a plain browser the
+     room uses a local test balance instead. */
+  function myWalletBalance() {
+    if (!WALLET_MODE) return Promise.resolve(START_BALANCE);
+    return fbGet("/wallets/" + ME).then(function (w) {
+      if (w && typeof w.balance === "number") return w.balance;
+      return fbPut("/wallets/" + ME, { name: MY_NAME, balance: 0 }).then(function () { return 0; });
+    }).catch(function () { return 0; });
+  }
+
+  /* ---------------- room actions ---------------- */
+  function newCode() {
+    var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = "";
+    for (var i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
+    return c;
+  }
+  function createRoom() {
+    if (!SKM_DB || busy) return;
+    busy = true;
+    var code = newCode();
+    var r = {
+      createdAt: Date.now(), creatorUid: ME, bet: selectedBet,
+      status: "lobby", handId: 0, dealerUid: null, order: [], deck: [],
+      hands: {}, acted: {}, settledHand: 0, results: null, players: {}
+    };
+    myWalletBalance().then(function (bal) {
+      r.players[ME] = { name: MY_NAME, balance: bal, joinedAt: Date.now() };
+      fbPut("/rooms/" + code, r).then(function () {
+        busy = false; enterRoom(code);
+      }).catch(function () { busy = false; setStatus("အခန်း ဖွင့်မရပါ — Server ပြန် စစ်ကြည့်ပါ"); });
+    });
+  }
+  function joinRoom() {
+    if (!SKM_DB || busy) return;
+    var code = ($("skmJoinCode").value || "").trim().toUpperCase();
+    if (code.length !== 4) { setStatus("Code ၄ လုံး ထည့်ပါ"); return; }
+    busy = true;
+    fbGet("/rooms/" + code).then(function (data) {
+      if (!data) { busy = false; setStatus("အခန်း " + code + " မတွေ့ပါ"); return; }
+      var ps = data.players || {};
+      if (ps[ME]) { busy = false; enterRoom(code); return; }
+      if (Object.keys(ps).length >= MAX_PLAYERS) { busy = false; setStatus("အခန်း ပြည့်နေပါပြီ (၆ ယောက်)"); return; }
+      myWalletBalance().then(function (bal) {
+        var patch = {};
+        patch["players/" + ME] = { name: MY_NAME, balance: bal, joinedAt: Date.now() };
+        fbPatch("/rooms/" + code, patch).then(function () {
+          busy = false; enterRoom(code);
+        }).catch(function () { busy = false; setStatus("Join မရပါ — Server ပြန် စစ်ကြည့်ပါ"); });
+      });
+    }).catch(function () { busy = false; setStatus("Join မရပါ — Server ပြန် စစ်ကြည့်ပါ"); });
+  }
+  function enterRoom(code) {
+    roomCode = code; renderedSig = ""; wasShowdown = false;
+    $("skmLobby").hidden = true;
+    $("skmRoomBar").hidden = false;
+    $("skmRoomCode").textContent = code;
+    startSync(code);
+  }
+  function leaveRoom() {
+    if (roomCode) {
+      var alone = Object.keys(players()).length <= 1;
+      fbDelete("/rooms/" + roomCode + "/players/" + ME).catch(function () {});
+      if (alone) fbDelete("/rooms/" + roomCode).catch(function () {});
+    }
+    leaveLocal("");
+  }
+  function leaveLocal(msg) {
+    stopSync();
+    roomCode = null; room = null; renderedSig = ""; wasShowdown = false;
+    $("skmLobby").hidden = false;
+    $("skmRoomBar").hidden = true;
+    clearTable();
+    setStatus(msg || "အခန်း ဖွင့် / Join လုပ်ပြီး စပါ");
+  }
+
+  /* ---------------- game flow (dealer client deals & settles) ---------------- */
+  function startGame() {
+    if (!room || room.creatorUid !== ME || busy) return;
+    var list = playerList();
+    if (list.length < 2) { setStatus("အနည်းဆုံး ၂ ယောက် လိုပါတယ်"); return; }
+    busy = true;
+    var dealer = list[Math.floor(Math.random() * list.length)];
+    fbPatch("/rooms/" + roomCode, {
+      status: "dealing", dealerUid: dealer,
+      handId: (room.handId || 0) + 1, results: null
+    }).then(function () { busy = false; refresh(); })
+      .catch(function () { busy = false; });
+  }
+  function maybeDeal() {
+    if (!room || room.status !== "dealing" || room.dealerUid !== ME || busy) return;
+    var list = playerList().filter(function (uid) {
+      return players()[uid] && players()[uid].balance >= room.bet;
+    });
+    if (list.length < 2) return;
+    busy = true;
+    var deck = L.createDeck();
+    var hands = {}, i, uid;
+    var di = list.indexOf(room.dealerUid);
+    var order = [];
+    for (i = 1; i <= list.length; i++) order.push(list[(di + i) % list.length]);
+    for (i = 0; i < list.length; i++) { uid = list[i]; hands[uid] = [deck.pop(), deck.pop()]; }
+    fbPatch("/rooms/" + roomCode, {
+      status: "acting", hands: hands, deck: deck, order: order, acted: {}, results: null
+    }).then(function () { busy = false; sndFlip(); refresh(); })
+      .catch(function () { busy = false; });
+  }
+  function maybeShowdown() {
+    if (!room || room.status !== "acting" || room.dealerUid !== ME || busy) return;
+    if (room.settledHand === room.handId) return;
+    if (!dealerInstant() && !allActed()) return;
+    busy = true;
+    var s = L.settleAll(room.dealerUid, room.hands, room.bet);
+    var patch = { status: "showdown", settledHand: room.handId, results: s.results };
+    var ps = players();
+    for (var uid in s.deltas) {
+      if (ps[uid]) patch["players/" + uid + "/balance"] = Math.max(0, (ps[uid].balance || 0) + s.deltas[uid]);
+    }
+    fbPatch("/rooms/" + roomCode, patch).then(function () {
+      if (!WALLET_MODE) { busy = false; refresh(); return; }
+      /* Apply the same deltas to the shared wallets, one player at a
+         time, each as an atomic ETag write with a per-hand tx id — a
+         /deposit landing mid-settlement is never overwritten. */
+      var chain = Promise.resolve();
+      Object.keys(s.deltas).forEach(function (u) {
+        if (!ps[u] || !s.deltas[u]) return;
+        var tx = "skm-" + roomCode + "-" + room.handId + "-" + u;
+        chain = chain.then(function () { return walletApplyDelta(u, ps[u].name, s.deltas[u], tx); });
+      });
+      chain.catch(function () {}).then(function () { busy = false; refresh(); });
+    }).catch(function () { busy = false; });
+  }
+  function act(draw) {
+    if (!room || currentTurn() !== ME || busy) return;
+    busy = true;
+    var patch = {};
+    patch["acted/" + ME] = true;
+    if (draw) {
+      var deck = (room.deck || []).slice();
+      var card = deck.pop();
+      if (card) {
+        var hand = (room.hands[ME] || []).slice();
+        hand.push(card);
+        patch.deck = deck;
+        patch["hands/" + ME] = hand;
+      }
+    }
+    fbPatch("/rooms/" + roomCode, patch).then(function () { busy = false; sndFlip(); refresh(); })
+      .catch(function () { busy = false; });
+  }
+  function nextHand() {
+    if (!room || room.status !== "showdown" || busy) return;
+    var list = playerList();
+    if (list.length < 2) return;
+    var di = list.indexOf(room.dealerUid);
+    var nd = list[(di + 1) % list.length];
+    busy = true;
+    fbPatch("/rooms/" + roomCode, {
+      status: "dealing", dealerUid: nd, handId: (room.handId || 0) + 1,
+      hands: {}, acted: {}, results: null, deck: []
+    }).then(function () { busy = false; refresh(); })
+      .catch(function () { busy = false; });
+  }
+  function refill() {
+    if (!room || busy) return;
+    var me = players()[ME];
+    if (!me || me.balance >= room.bet) return;
+    if (WALLET_MODE) { setStatus("Coin မလောက်ပါ — Bot မှာ /deposit 500 လို ထပ်ထည့်ပြီးမှ နောက်တစ်ပွဲ ပါနိုင်မယ်"); return; }
+    busy = true;
+    var patch = {};
+    patch["players/" + ME + "/balance"] = me.balance + 1000;
+    fbPatch("/rooms/" + roomCode, patch).then(function () { busy = false; refresh(); })
+      .catch(function () { busy = false; });
+  }
+
+  /* ---------------- card DOM ---------------- */
+  function cardEl(card, faceUp, delay) {
+    var wrap = document.createElement("div");
+    wrap.className = "skm-card";
+    wrap.style.animationDelay = (delay || 0) + "ms";
+    var inner = document.createElement("div");
+    inner.className = "skm-card-inner";
+    var back = document.createElement("div");
+    back.className = "skm-face skm-back";
+    back.textContent = "🃏";
+    var front = document.createElement("div");
+    front.className = "skm-face skm-front" + (card && RED[card.suit] ? " red" : "");
+    if (card) front.innerHTML = "<span>" + card.rank + "</span><span class=\"suit\">" + card.suit + "</span>";
+    inner.appendChild(back);
+    inner.appendChild(front);
+    wrap.appendChild(inner);
+    if (faceUp) setTimeout(function () { wrap.classList.add("revealed"); }, 80 + (delay || 0));
+    return wrap;
+  }
+  function miniEl(card, faceUp) {
+    var d = document.createElement("div");
+    if (faceUp && card) {
+      d.className = "skm-mini front" + (RED[card.suit] ? " red" : "");
+      d.textContent = card.rank + card.suit;
+    } else {
+      d.className = "skm-mini back";
+      d.textContent = "🃏";
+    }
+    return d;
+  }
+  function fillCards(el, cards, faceUp) {
+    el.innerHTML = "";
+    (cards || []).forEach(function (c, i) { el.appendChild(cardEl(c, faceUp, i * 140)); });
+  }
+  function setStatus(t) { $("skmStatus").textContent = t; }
+  function showBanner(text, kind) {
+    var b = $("skmBanner");
+    b.textContent = text;
+    b.className = "skm-banner " + kind;
+    b.hidden = false;
+  }
+  function hideBanner() { $("skmBanner").hidden = true; }
+  function clearTable() {
+    $("skmDealerCards").innerHTML = "";
+    $("skmPlayerCards").innerHTML = "";
+    $("skmSeats").innerHTML = "";
+    $("skmDealerLabel").textContent = "";
+    $("skmPlayerLabel").textContent = "";
+    $("skmDealerName").textContent = "ဒိုင်";
+    $("skmPot").textContent = "🏆 Pot: —";
+    hideBanner();
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    if (!room) return;
+    var ps = players();
+    var list = playerList();
+    var st = room.status;
+    var dealerUid = room.dealerUid;
+    var dealer = dealerUid ? ps[dealerUid] : null;
+    var me = ps[ME] || { name: MY_NAME, balance: 0 };
+    var hands = room.hands || {};
+    var showdown = st === "showdown";
+
+    $("skmRoomBet").textContent = room.bet;
+    $("skmBalance").textContent = (me.balance || 0).toLocaleString("en-US");
+    $("skmDealerName").textContent = dealer ? ("ဒိုင်: " + dealer.name + (dealerUid === ME ? " (မင်း)" : "")) : "ဒိုင်";
+
+    /* pot = every non-dealer hand bets once */
+    var pot = 0;
+    for (var uid in hands) if (uid !== dealerUid) pot += room.bet;
+    $("skmPot").textContent = pot > 0 ? ("🏆 Pot: " + pot.toLocaleString("en-US")) : "🏆 Pot: —";
+
+    /* ---- card zones (rebuild only when the signature changes) ---- */
+    var myHand = hands[ME] || [];
+    var dealerHand = dealerUid ? (hands[dealerUid] || []) : [];
+    var seatsKey = list.map(function (u) {
+      return u + ":" + ((hands[u] || []).length) + ":" + (room.acted && room.acted[u] ? 1 : 0);
+    }).join(",");
+    var sig = [room.handId, dealerUid, st,
+      myHand.map(function (c) { return c.rank + c.suit; }).join(""),
+      dealerHand.length, showdown ? 1 : 0, seatsKey].join("|");
+    if (sig !== renderedSig) {
+      renderedSig = sig;
+      fillCards($("skmDealerCards"), dealerHand, showdown);
+      fillCards($("skmPlayerCards"), myHand, true);
+      /* seats: everyone except the dealer and me */
+      var seatsEl = $("skmSeats");
+      seatsEl.innerHTML = "";
+      var turn = currentTurn();
+      list.forEach(function (u) {
+        if (u === dealerUid || u === ME) return;
+        var p = ps[u], h = hands[u] || [];
+        var seat = document.createElement("div");
+        seat.className = "skm-seat" + (turn === u ? " turn" : "");
+        var nm = document.createElement("div");
+        nm.className = "skm-seat-name";
+        nm.innerHTML = "";
+        nm.appendChild(document.createTextNode(p.name + " · "));
+        var bal = document.createElement("span");
+        bal.className = "bal";
+        bal.textContent = "💰" + (p.balance || 0).toLocaleString("en-US");
+        nm.appendChild(bal);
+        seat.appendChild(nm);
+        var cards = document.createElement("div");
+        cards.className = "skm-seat-cards";
+        h.forEach(function (c) { cards.appendChild(miniEl(c, showdown)); });
+        seat.appendChild(cards);
+        var state = document.createElement("div");
+        state.className = "skm-seat-state";
+        if (st === "lobby") state.textContent = "အသင့်";
+        else if (!hands[u]) state.textContent = "နောက်တစ်ပွဲ စောင့်";
+        else if (showdown) {
+          var r = room.results && room.results[u];
+          state.textContent = L.handLabel(h) + (r === "win" ? " 🏆 +" + room.bet : r === "lose" ? " ❌ −" + room.bet : " 🤝");
+        }
+        else if (room.acted && room.acted[u]) state.textContent = h.length >= 3 ? "ဆွဲပြီး ✔" : "ကျော်ပြီး ✔";
+        else if (turn === u) state.textContent = "စဉ်းစားနေ…";
+        else state.textContent = "စောင့်နေ";
+        seat.appendChild(state);
+        seatsEl.appendChild(seat);
+      });
+    }
+
+    /* ---- labels ---- */
+    $("skmDealerLabel").textContent = dealerHand.length
+      ? (showdown ? L.handLabel(dealerHand) : (dealerUid === ME ? L.handLabel(dealerHand) : "ကတ် " + dealerHand.length + " ကတ်"))
+      : "";
+    $("skmPlayerLabel").textContent = myHand.length
+      ? (L.handLabel(myHand) + (ME === dealerUid ? " · မင်းက ဒိုင်" : ""))
+      : (st === "lobby" ? "" : "ဒီပွဲ မပါသေးပါ");
+
+    /* ---- status line + banner ---- */
+    if (st === "lobby") {
+      hideBanner();
+      setStatus("လူ " + list.length + " ယောက် ရောက်နေပါတယ် — " +
+        (room.creatorUid === ME ? "၂ ယောက် ပြည့်ရင် ဂိမ်းစမယ် နှိပ်ပါ" : "အခန်းပိုင်ရှင် ဂိမ်း စတာကို စောင့်ပါ"));
+    } else if (st === "dealing") {
+      hideBanner();
+      setStatus("ဖဲ ဝေနေပါတယ်…");
+    } else if (st === "acting") {
+      hideBanner();
+      if (dealerInstant()) setStatus("ဒိုင် " + L.handScore(dealerHand) + " — ချက်ချင်း ရှင်းနေပါတယ်…");
+      else if (currentTurn() === ME) setStatus("မင်း အလှည့် — ထပ်ဆွဲမလား၊ ကျော်မလား?");
+      else if (ME === dealerUid) setStatus("မင်းက ဒိုင် — သူတို့ ဆော့တာကို စောင့်ပါ");
+      else {
+        var t = currentTurn();
+        setStatus((t && ps[t] ? ps[t].name : "နောက်လူ") + " ရဲ့ အလှည့်…");
+      }
+    } else if (showdown) {
+      var res = room.results || {};
+      if (ME === dealerUid) {
+        var net = 0;
+        for (var u2 in res) { if (res[u2] === "win") net -= room.bet; else if (res[u2] === "lose") net += room.bet; }
+        setStatus("ပွဲ ပြီးပါပြီ — ဒိုင်: " + L.handLabel(dealerHand));
+        showBanner(net > 0 ? "🏆 ဒိုင် အနေနဲ့ +" + net : net < 0 ? "💸 ဒိုင် အနေနဲ့ " + net : "🤝 ဒိုင် သရေ", net > 0 ? "win" : net < 0 ? "lose" : "draw");
+      } else if (res[ME]) {
+        setStatus("ပွဲ ပြီးပါပြီ — ဒိုင်: " + L.handLabel(dealerHand) + " · မင်း: " + L.handLabel(myHand));
+        if (res[ME] === "win") showBanner("🏆 နိုင်တယ်! +" + room.bet, "win");
+        else if (res[ME] === "lose") showBanner("💸 ရှုံးတယ် −" + room.bet, "lose");
+        else showBanner("🤝 သရေ", "draw");
+      } else {
+        setStatus("ပွဲ ပြီးပါပြီ — နောက်တစ်ပွဲမှာ ပါမယ်");
+        hideBanner();
+      }
+      if (!wasShowdown) {
+        if (ME !== dealerUid && res[ME] === "win") sndWin();
+        else if (ME !== dealerUid && res[ME] === "lose") sndLose();
+        else if (ME === dealerUid) sndFlip();
+      }
+    }
+    wasShowdown = showdown;
+
+    /* ---- buttons ---- */
+    $("skmBtnStart").hidden = !(st === "lobby" && room.creatorUid === ME && list.length >= 2);
+    var myTurn = currentTurn() === ME;
+    $("skmBtnDraw").hidden = !myTurn;
+    $("skmBtnStand").hidden = !myTurn;
+    $("skmBtnNext").hidden = !showdown;
+    $("skmBtnRefill").hidden = !(me.balance < room.bet);
+
+    /* ---- dealer client drives the game ---- */
+    maybeDeal();
+    maybeShowdown();
+  }
+
+  /* ---------------- wiring ---------------- */
+  var betBtns = $("skmBets").querySelectorAll(".skm-bet");
+  Array.prototype.forEach.call(betBtns, function (b) {
+    b.addEventListener("click", function () {
+      selectedBet = parseInt(b.getAttribute("data-bet"), 10) || 50;
+      Array.prototype.forEach.call(betBtns, function (x) { x.classList.toggle("sel", x === b); });
+    });
+  });
+  $("skmBtnCreate").addEventListener("click", createRoom);
+  $("skmBtnJoin").addEventListener("click", joinRoom);
+  $("skmBtnStart").addEventListener("click", startGame);
+  $("skmBtnDraw").addEventListener("click", function () { act(true); });
+  $("skmBtnStand").addEventListener("click", function () { act(false); });
+  $("skmBtnNext").addEventListener("click", nextHand);
+  $("skmBtnRefill").addEventListener("click", refill);
+  $("skmBtnLeave").addEventListener("click", leaveRoom);
+
+  /* ---------------- server state ---------------- */
+  (function checkServer() {
+    var el = $("skmServerState");
+    if (!SKM_DB) {
+      el.textContent = "⚠️ Server မချိတ်ရသေးပါ — Firebase URL လိုပါတယ်";
+      el.className = "skm-server bad";
+      $("skmBtnCreate").disabled = true;
+      $("skmBtnJoin").disabled = true;
+    } else {
+      el.textContent = "✅ Server ချိတ်ထားပါတယ် — အခန်း ဖွင့် / Join လုပ်နိုင်ပါပြီ";
+      el.className = "skm-server ok";
+    }
+  })();
+
+  clearTable();
+  setStatus("အခန်း ဖွင့် / Join လုပ်ပြီး စပါ");
+})();
+</script>
+<script>
+/* ================= Hub tabs (standalone — keep separate from game scripts) ================= */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var tabBtnRunner = $("tabBtnRunner"), tabBtnSkm = $("tabBtnSkm");
+  var tabRunner = $("tabRunner"), tabSkm = $("tabSkm");
+  if (!tabBtnRunner || !tabBtnSkm || !tabRunner || !tabSkm) return;
+  function showTab(skm) {
+    tabRunner.hidden = skm;
+    tabSkm.hidden = !skm;
+    tabBtnRunner.classList.toggle("active", !skm);
+    tabBtnSkm.classList.toggle("active", skm);
+  }
+  tabBtnRunner.addEventListener("click", function () { showTab(false); });
+  tabBtnSkm.addEventListener("click", function () { showTab(true); });
 })();
 </script>
 </body>
